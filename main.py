@@ -13,7 +13,20 @@ LINE = (
 )
 
 
+MAX_CHARS = 200
+
+
+def validate_line(line: str) -> None:
+    """Fail hard if the entry violates the competition's 1-200 char gate."""
+    length = len(line)
+    if length < 1 or length > MAX_CHARS:
+        raise ValueError(
+            f"entry line is {length} chars, outside the 1-{MAX_CHARS} char gate"
+        )
+
+
 def main() -> None:
+    validate_line(LINE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
