@@ -18,6 +18,10 @@ MAX_CHARS = 200
 
 def validate_line(line: str) -> None:
     """Fail hard if the entry violates the competition's 1-200 char gate."""
+    if not line or line != line.strip():
+        raise ValueError("entry line must be non-empty with no surrounding whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be a single line")
     length = len(line)
     if length < 1 or length > MAX_CHARS:
         raise ValueError(
